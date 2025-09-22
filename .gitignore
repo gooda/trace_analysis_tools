@@ -1,6 +1,8 @@
 # Trace files
 *.trace
 *.trace/
+trace/
+temp/
 
 exports/
 results/
