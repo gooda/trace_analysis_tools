@@ -11,7 +11,7 @@ trace_analysis_tools/
 ├── analyze_trace_enhanced.sh          # 🚀 增强分析脚本
 ├── analyze_trace.sh                   # 📋 基础分析脚本
 ├── analyze_thread_cpu_enhanced.py     # 🔍 核心分析器
-├── analyze_thread_cpu.py              # 📊 基础分析器
+├── analyze_output_trace.py            # 🎯 多功能分析器
 └── query_results.py                   # 🔎 结果查询工具
 ```
 

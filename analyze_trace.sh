@@ -51,7 +51,7 @@ echo "✅ 导出完成: time_profile_simple.xml"
 
 echo ""
 echo "📋 步骤 2: 分析线程 CPU 时间..."
-python3 analyze_thread_cpu.py
+python3 analyze_thread_cpu_enhanced.py
 
 if [ ! -f "$OUTPUT_JSON" ]; then
     echo "❌ 错误: 生成分析结果失败"
