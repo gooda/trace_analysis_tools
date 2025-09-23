@@ -26,8 +26,8 @@ iOS设备 XCTrace 控制器 v2.0
   # 手动停止trace收集
   python xctrace_controller_v2.py stop --device "iPhone"
   
-  # 分析现有trace文件
-  python xctrace_controller_v2.py analyze --trace "./my_trace.trace" --process "MyApp"
+  # 分析现有trace文件 (推荐使用智能模式)
+  python xctrace_controller_v2.py analyze --trace "./my_trace.trace" --process "MyApp" --smart
   
   # 分析trace文件并保留临时文件
   python xctrace_controller_v2.py analyze --trace "./my_trace.trace" --process "MyApp" --keep-temp
@@ -111,6 +111,8 @@ def main():
                              help='trace收集完成后自动进行分析')
     start_parser.add_argument('--analyze-process', default='auto',
                              help='指定要分析的进程名称 (默认: auto自动检测)')
+    start_parser.add_argument('--smart-analyze', action='store_true',
+                             help='自动分析时使用智能模式 (需要配合 --auto-analyze 使用)')
     
     # stop命令
     stop_parser = subparsers.add_parser('stop', help='停止trace收集')
@@ -134,6 +136,8 @@ def main():
                                help='要分析的trace文件路径')
     analyze_parser.add_argument('--process', '-p', default='auto',
                                help='要分析的进程名称 (默认: auto自动检测)')
+    analyze_parser.add_argument('--smart', action='store_true',
+                               help='智能模式：使用 analyze_trace_smart.sh 脚本进行快速分析 (推荐)')
     analyze_parser.add_argument('--ultra-fast', action='store_true',
                                help='超快速模式：只导出time-profile schema (最快)')
     analyze_parser.add_argument('--fast', action='store_true',
@@ -198,7 +202,8 @@ def main():
                 target_mode=getattr(args, 'target_mode', 'all-processes'),
                 target_value=getattr(args, 'target_value', None),
                 auto_analyze=getattr(args, 'auto_analyze', False),
-                analyze_process=getattr(args, 'analyze_process', 'auto')
+                analyze_process=getattr(args, 'analyze_process', 'auto'),
+                smart_mode=getattr(args, 'smart_analyze', False)
             )
             
             if success and args.duration:
@@ -298,10 +303,13 @@ def main():
                 return
             
             # 确定分析模式
+            smart_mode = getattr(args, 'smart', False)
             ultra_fast_mode = getattr(args, 'ultra_fast', False)
-            fast_mode = not args.full and not ultra_fast_mode  # 默认快速模式，除非指定--full或--ultra-fast
+            fast_mode = not args.full and not ultra_fast_mode and not smart_mode  # 默认快速模式，除非指定其他模式
             
-            if ultra_fast_mode:
+            if smart_mode:
+                print(f"🧠 开始智能分析trace文件: {trace_path}")
+            elif ultra_fast_mode:
                 print(f"⚡ 开始超快速分析trace文件: {trace_path}")
             elif fast_mode:
                 print(f"🔄 开始快速分析trace文件: {trace_path}")
@@ -313,6 +321,7 @@ def main():
                 args.process, 
                 fast_mode=fast_mode,
                 ultra_fast_mode=ultra_fast_mode,
+                smart_mode=smart_mode,
                 keep_temp=getattr(args, 'keep_temp', False),
                 force_cleanup=getattr(args, 'cleanup', False)
             )
