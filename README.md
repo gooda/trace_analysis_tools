@@ -12,6 +12,8 @@ trace_analysis_tools/
 ├── analyze_trace.sh                   # 📋 基础分析脚本
 ├── analyze_thread_cpu_enhanced.py     # 🔍 核心分析器
 ├── analyze_output_trace.py            # 🎯 多功能分析器
+├── xctrace_controller_v2.py           # 📱 iOS设备控制器
+├── traceAnalysis/                     # 🏗️ 模块化分析框架
 └── query_results.py                   # 🔎 结果查询工具
 ```
 
