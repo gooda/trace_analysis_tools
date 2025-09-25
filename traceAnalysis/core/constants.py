@@ -10,7 +10,7 @@ class Constants:
     # 超时设置
     DEFAULT_TIMEOUT = 60
     EXPORT_TIMEOUT = 300
-    STOP_TIMEOUT = 60
+    STOP_TIMEOUT = 300
     MAX_RETRIES = 3
     RETRY_DELAY = 2
     
