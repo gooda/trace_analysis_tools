@@ -50,75 +50,15 @@ if timeout 30 xcrun xctrace export --input "$TRACE_FILE" --xpath '//table[@schem
     fi
 fi
 
-# 策略 2: 如果策略 1 失败，尝试分段导出
+# 策略 2: 如果策略 1 失败，尝试更长的超时时间
 if [ "$EXPORT_SUCCESS" = false ]; then
-    echo "🔄 策略 2: 尝试分段导出..."
-    
-    # 创建分段导出脚本
-    SEGMENT_SCRIPT="segment_export_$(date +%s).sh"
-    cat > "$SEGMENT_SCRIPT" << 'EOF'
-#!/bin/bash
-# 分段导出脚本
-TRACE_FILE="$1"
-OUTPUT_FILE="$2"
-SEGMENT_SIZE="$3"
-SEGMENT_NUM="$4"
-
-# 计算时间范围
-START_TIME=$((SEGMENT_NUM * SEGMENT_SIZE))
-END_TIME=$(((SEGMENT_NUM + 1) * SEGMENT_SIZE))
-
-echo "导出时间段: ${START_TIME}s - ${END_TIME}s"
-
-# 尝试导出指定时间段
-if timeout 20 xcrun xctrace export \
-    --input "$TRACE_FILE" \
-    --xpath '//table[@schema="time-profile"]' \
-    --output "${OUTPUT_FILE}.part${SEGMENT_NUM}" \
-    --start-time "$START_TIME" \
-    --end-time "$END_TIME" 2>/dev/null; then
-    
-    if [ -f "${OUTPUT_FILE}.part${SEGMENT_NUM}" ] && [ -s "${OUTPUT_FILE}.part${SEGMENT_NUM}" ]; then
-        echo "✅ 分段 ${SEGMENT_NUM} 导出成功"
-        exit 0
+    echo "🔄 策略 2: 尝试更长的超时时间..."
+    if timeout 120 xcrun xctrace export --input "$TRACE_FILE" --xpath '//table[@schema="time-profile"]' --output "$TEMP_XML" 2>/dev/null; then
+        if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
+            echo "✅ 策略 2 成功: 使用更长超时时间"
+            EXPORT_SUCCESS=true
+        fi
     fi
-fi
-
-echo "❌ 分段 ${SEGMENT_NUM} 导出失败"
-exit 1
-EOF
-    
-    chmod +x "$SEGMENT_SCRIPT"
-    
-    # 尝试不同的时间段
-    SEGMENT_TIMES=(1 5 10 30 60)
-    
-    for segment_time in "${SEGMENT_TIMES[@]}"; do
-        echo "  尝试 ${segment_time} 秒分段..."
-        
-        # 尝试前几个分段
-        for i in {0..2}; do
-            if timeout 30 bash "$SEGMENT_SCRIPT" "$TRACE_FILE" "$TEMP_XML" "$segment_time" "$i"; then
-                # 合并分段文件
-                if [ -f "${TEMP_XML}.part0" ]; then
-                    echo "✅ 分段导出成功，合并文件..."
-                    cat "${TEMP_XML}".part* > "$TEMP_XML" 2>/dev/null || true
-                    
-                    # 检查合并后的文件
-                    if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
-                        EXPORT_SUCCESS=true
-                        break 2
-                    fi
-                fi
-            fi
-        done
-        
-        # 清理分段文件
-        rm -f "${TEMP_XML}".part* 2>/dev/null || true
-    done
-    
-    # 清理分段脚本
-    rm -f "$SEGMENT_SCRIPT"
 fi
 
 # 策略 3: 如果前两种策略都失败，尝试使用不同的 xpath

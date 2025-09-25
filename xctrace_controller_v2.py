@@ -100,8 +100,8 @@ def main():
                              help='输出trace文件路径 (例如: ./my_trace.trace)')
     start_parser.add_argument('--duration', '-t', type=int,
                              help='收集持续时间(秒)，指定后将自动停止')
-    start_parser.add_argument('--template', default='Activity Monitor',
-                             help='使用的trace模板 (默认: Activity Monitor)')
+    start_parser.add_argument('--template', default='Time Profiler',
+                             help='使用的trace模板 (默认: Time Profiler)')
     start_parser.add_argument('--target-mode', dest='target_mode', choices=['all-processes', 'attach', 'launch'],
                              default='all-processes',
                              help='目标模式: all-processes(所有进程), attach(附加进程), launch(启动应用)')
