@@ -50,7 +50,7 @@ class TraceController:
         return logger
     
     def start_trace(self, device_id: str, output_path: str, duration: Optional[int] = None, 
-                   template: str = "Activity Monitor", target_mode: str = "all-processes", 
+                   template: str = "Time Profiler", target_mode: str = "all-processes", 
                    target_value: Optional[str] = None, auto_analyze: bool = False,
                    analyze_process: str = "auto", smart_mode: bool = False) -> bool:
         """启动trace收集"""
