@@ -38,39 +38,73 @@ TEMP_XML="time_profile_safe_$(date +%s).xml"
 echo "📋 步骤 1: 尝试安全导出 time_profile 数据..."
 echo "使用临时文件: $TEMP_XML"
 
+# 选择 timeout 命令：优先 gtimeout，其次 timeout；都不可用则不用超时包装，由外层 Python 控制总超时
+TIMEOUT_CMD=""
+if command -v gtimeout >/dev/null 2>&1; then
+    TIMEOUT_CMD="gtimeout"
+elif command -v timeout >/dev/null 2>&1; then
+    TIMEOUT_CMD="timeout"
+fi
+
+# 导出辅助函数：带可选超时与重试
+do_export() {
+    local seconds="$1"
+    local xpath="$2"
+    if [ -n "$TIMEOUT_CMD" ] && [ -n "$seconds" ] && [ "$seconds" -gt 0 ] 2>/dev/null; then
+        $TIMEOUT_CMD "$seconds" xcrun xctrace export --input "$TRACE_FILE" --xpath "$xpath" --output "$TEMP_XML"
+    else
+        xcrun xctrace export --input "$TRACE_FILE" --xpath "$xpath" --output "$TEMP_XML"
+    fi
+}
+
+export_with_retry() {
+    local seconds="$1"
+    local xpath="$2"
+    local attempts=0
+    while [ $attempts -lt 2 ]; do
+        attempts=$((attempts+1))
+        echo "   🔁 尝试第${attempts}次导出 (xpath=${xpath}, timeout=${seconds}s, timeout_cmd=${TIMEOUT_CMD:-none})..."
+        # 执行导出（保留标准错误以便诊断 segfault 等错误）
+        if do_export "$seconds" "$xpath"; then
+            if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
+                return 0
+            fi
+        fi
+        ec=$?
+        if [ "$ec" = "124" ]; then
+            echo "   ⏰ 导出超时 (${seconds}s)"
+        else
+            echo "   ⚠️ 导出失败（退出码 $ec）"
+        fi
+    done
+    return 1
+}
+
 # 尝试多种导出策略
 EXPORT_SUCCESS=false
 
-# 策略 1: 尝试完整导出
+# 策略 1: 尝试完整导出（优先使用 gtimeout/timeout）
 echo "🔄 策略 1: 尝试完整导出..."
-if timeout 30 xcrun xctrace export --input "$TRACE_FILE" --xpath '//table[@schema="time-profile"]' --output "$TEMP_XML" 2>/dev/null; then
-    if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
-        echo "✅ 策略 1 成功: 完整导出"
-        EXPORT_SUCCESS=true
-    fi
+if export_with_retry 120 '//table[@schema="time-profile"]'; then
+    echo "✅ 策略 1 成功: 完整导出"
+    EXPORT_SUCCESS=true
 fi
 
 # 策略 2: 如果策略 1 失败，尝试更长的超时时间
 if [ "$EXPORT_SUCCESS" = false ]; then
     echo "🔄 策略 2: 尝试更长的超时时间..."
-    if timeout 120 xcrun xctrace export --input "$TRACE_FILE" --xpath '//table[@schema="time-profile"]' --output "$TEMP_XML" 2>/dev/null; then
-        if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
-            echo "✅ 策略 2 成功: 使用更长超时时间"
-            EXPORT_SUCCESS=true
-        fi
+    if export_with_retry 300 '//table[@schema="time-profile"]'; then
+        echo "✅ 策略 2 成功: 使用更长超时时间"
+        EXPORT_SUCCESS=true
     fi
 fi
 
-# 策略 3: 如果前两种策略都失败，尝试使用不同的 xpath
+# 策略 3: 如果前两种策略都失败，尝试使用不同的 xpath（简化）
 if [ "$EXPORT_SUCCESS" = false ]; then
     echo "🔄 策略 3: 尝试不同的 xpath..."
-    
-    # 尝试更简单的 xpath
-    if timeout 30 xcrun xctrace export --input "$TRACE_FILE" --xpath '//table' --output "$TEMP_XML" 2>/dev/null; then
-        if [ -f "$TEMP_XML" ] && [ -s "$TEMP_XML" ]; then
-            echo "✅ 策略 3 成功: 使用简化 xpath"
-            EXPORT_SUCCESS=true
-        fi
+    if export_with_retry 120 '//table'; then
+        echo "✅ 策略 3 成功: 使用简化 xpath"
+        EXPORT_SUCCESS=true
     fi
 fi
 
