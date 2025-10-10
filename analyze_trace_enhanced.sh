@@ -4,6 +4,9 @@
 
 set -e
 
+# 获取脚本所在目录
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # 默认参数
 TRACE_FILE=${1:-"tp_all.trace"}
 OUTPUT_JSON=${2:-"thread_cpu_analysis.json"}
@@ -69,15 +72,15 @@ echo ""
 echo "📋 步骤 2: 分析线程 CPU 时间..."
 
 # 修改分析器以使用正确的文件
-if [ -f "analyze_thread_cpu_enhanced.py" ]; then
+if [ -f "$SCRIPT_DIR/analyze_thread_cpu_enhanced.py" ]; then
     # 创建临时分析脚本
     TEMP_ANALYZER="temp_analyzer_$(date +%s).py"
     
     # 复制分析器并修改文件名
-    sed "s/time_profile_simple.xml/$TEMP_XML/g" analyze_thread_cpu_enhanced.py > "$TEMP_ANALYZER"
+    sed "s/time_profile_simple.xml/$TEMP_XML/g" "$SCRIPT_DIR/analyze_thread_cpu_enhanced.py" > "$TEMP_ANALYZER"
     
-    # 运行分析器
-    python3 "$TEMP_ANALYZER"
+    # 运行分析器，传递输出文件名
+    python3 "$TEMP_ANALYZER" "$TEMP_XML" "$OUTPUT_JSON"
     
     # 清理临时文件
     rm -f "$TEMP_ANALYZER"
