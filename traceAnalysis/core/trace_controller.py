@@ -74,7 +74,8 @@ class TraceController:
         # 构建xctrace命令
         cmd = [
             "xcrun", "xctrace", "record",
-            "--template", template,
+            # "--template", template,
+            "--instrument", "Time Profiler",
             "--device", device_id,
             "--output", output_path
         ]
