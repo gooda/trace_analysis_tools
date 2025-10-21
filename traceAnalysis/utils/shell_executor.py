@@ -53,7 +53,8 @@ class ShellExecutor:
                 cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                text=True,
+                encoding='utf-8',
+                errors='replace',  # 用 � 替换无法解码的字符，而不是抛出异常
                 bufsize=1,
                 universal_newlines=True,
                 cwd=str(script_dir)
@@ -157,7 +158,8 @@ class ShellExecutor:
             result = subprocess.run(
                 cmd,
                 capture_output=True,
-                text=True,
+                encoding='utf-8',
+                errors='replace',  # 用 � 替换无法解码的字符，而不是抛出异常
                 cwd=cwd,
                 timeout=300  # 5分钟超时
             )

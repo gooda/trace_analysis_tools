@@ -99,7 +99,8 @@ class ProcessManager:
                 cmd,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
-                text=True
+                encoding='utf-8',
+                errors='replace'  # 用 � 替换无法解码的字符，而不是抛出异常
             )
             
             self.active_processes[device_id] = proc

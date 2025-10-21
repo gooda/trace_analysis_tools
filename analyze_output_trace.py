@@ -56,7 +56,7 @@ OUTPUT_DIR_DEFAULT = "./output_trace_analysis"
 
 def run_cmd(cmd: List[str], timeout: Optional[int] = None) -> Tuple[int, str, str]:
     """Run a command and return (returncode, stdout, stderr)."""
-    proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    proc = subprocess.run(cmd, capture_output=True, encoding='utf-8', errors='replace', timeout=timeout)
     return proc.returncode, proc.stdout, proc.stderr
 
 
