@@ -85,7 +85,7 @@ EXPORT_SUCCESS=false
 
 # 策略 1: 尝试完整导出（优先使用 gtimeout/timeout）
 echo "🔄 策略 1: 尝试完整导出..."
-if export_with_retry 120 '//table[@schema="time-profile"]'; then
+if export_with_retry 300 '//table[@schema="time-profile"]'; then
     echo "✅ 策略 1 成功: 完整导出"
     EXPORT_SUCCESS=true
 fi
@@ -93,7 +93,7 @@ fi
 # 策略 2: 如果策略 1 失败，尝试更长的超时时间
 if [ "$EXPORT_SUCCESS" = false ]; then
     echo "🔄 策略 2: 尝试更长的超时时间..."
-    if export_with_retry 300 '//table[@schema="time-profile"]'; then
+    if export_with_retry 450 '//table[@schema="time-profile"]'; then
         echo "✅ 策略 2 成功: 使用更长超时时间"
         EXPORT_SUCCESS=true
     fi

@@ -148,9 +148,9 @@ class EnhancedThreadCPUAnalyzer:
                 weight_elem = self._resolve_ref(weight_elem)
                 weight_str = weight_elem.get("fmt", "1.00 ms")
                 try:
-                    weight = float(weight_str.split()[0]) / 1000000.0  # 转换为秒
+                    weight = float(weight_str.split()[0]) / 1000  # 转换为秒
                 except (IndexError, ValueError):
-                    weight = 1.0 / 1000000.0
+                    weight = 1.0 / 1000
             
             # 解析调用栈
             stack_frames = []
