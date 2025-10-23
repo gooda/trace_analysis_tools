@@ -94,13 +94,15 @@ class ProcessManager:
     def start_trace_process(self, cmd: List[str], device_id: str, auto_analyze: bool = False, analyze_process: str = "auto", smart_mode: bool = False) -> Optional[subprocess.Popen]:
         """启动trace进程"""
         try:
-            # 启动xctrace进程
+            # 启动xctrace进程，让输出直接显示在终端
+            print(f"\n📋 执行命令: {' '.join(cmd)}\n")
             proc = subprocess.Popen(
                 cmd,
-                stdout=subprocess.PIPE,
-                stderr=subprocess.PIPE,
+                stdout=None,    # ✅ 捕获标准输出
+                stderr=subprocess.STDOUT,  # ✅ 合并 stderr 到 stdout
                 encoding='utf-8',
-                errors='replace'  # 用 � 替换无法解码的字符，而不是抛出异常
+                errors='replace',
+                bufsize=1  # 行缓冲，确保实时输出
             )
             
             self.active_processes[device_id] = proc
@@ -110,6 +112,19 @@ class ProcessManager:
                 setattr(proc, '_auto_analyze', True)
                 setattr(proc, '_analyze_process', analyze_process)
                 setattr(proc, '_smart_mode', smart_mode)
+            
+            # 启动线程实时读取并显示输出
+            def read_output():
+                try:
+                    for line in proc.stdout:
+                        if line.strip():
+                            print(line.rstrip())
+                except Exception as e:
+                    pass
+            
+            import threading
+            output_thread = threading.Thread(target=read_output, daemon=True)
+            output_thread.start()
             
             return proc
             
