@@ -7,6 +7,8 @@ Trace控制器模块
 
 import logging
 import subprocess
+import time
+import threading
 from pathlib import Path
 from typing import Optional
 
@@ -28,6 +30,7 @@ class TraceController:
         self.device_manager = DeviceManager()
         self.process_manager = ProcessManager()
         self.file_validator = FileValidator()
+        self.monitor_threads = {}  # 存储监测线程
         self.temp_file_manager = TempFileManager()
         self.shell_executor = ShellExecutor()
         self.trace_exporter = TraceExporter()
@@ -99,6 +102,27 @@ class TraceController:
         if not proc:
             return False
         
+        # 验证进程是否成功启动（等待1秒后检查）
+        print("🔍 验证进程启动状态...")
+        time.sleep(1)
+        
+        # 检查进程是否真正在运行
+        xctrace_procs = self.process_manager.find_running_xctrace_processes(device_id)
+        if xctrace_procs:
+            proc_info = xctrace_procs[0]
+            print(f"✅ 进程已成功启动 (PID: {proc_info['pid']})")
+        else:
+            # 检查 Popen 进程是否还活着
+            if proc.poll() is not None:
+                # 进程已经结束了
+                print(f"❌ 进程启动失败或立即退出")
+                return False
+            else:
+                print(f"⚠️  无法通过 ps 找到进程，但 Popen 对象显示进程仍在运行 (PID: {proc.pid})")
+        
+        # 启动后台监测线程
+        self._start_process_monitor(device_id, proc.pid)
+        
         # 如果指定了duration，设置定时器
         if duration:
             self.process_manager.setup_auto_stop_timer(device_id, output_path, duration, self.stop_trace)
@@ -134,6 +158,59 @@ class TraceController:
             # 尝试停止系统中的xctrace进程
             print("🔍 在系统中查找正在运行的xctrace进程...")
             return self.process_manager.stop_system_xctrace_processes(device_id)
+    
+    def _start_process_monitor(self, device_id: str, pid: int, interval: int = 10):
+        """
+        启动后台进程监测线程
+        
+        Args:
+            device_id: 设备ID
+            pid: 进程PID
+            interval: 检查间隔（秒），默认10秒
+        """
+        def monitor_process():
+            """监测进程的后台线程函数"""
+            check_count = 0
+            while True:
+                time.sleep(interval)
+                check_count += 1
+                
+                # 检查进程是否还在活跃进程列表中
+                if device_id not in self.process_manager.active_processes:
+                    # 进程已被停止，退出监测
+                    break
+                
+                # 通过 ps 检查进程是否还存在
+                xctrace_procs = self.process_manager.find_running_xctrace_processes(device_id)
+                
+                if not xctrace_procs:
+                    # 进程不存在了
+                    print(f"\n⚠️  [监测] xctrace 进程 (PID: {pid}) 已结束")
+                    
+                    # 从活跃进程列表中移除
+                    if device_id in self.process_manager.active_processes:
+                        proc = self.process_manager.active_processes[device_id]
+                        # 检查进程返回码
+                        returncode = proc.poll()
+                        if returncode is not None and returncode != 0:
+                            print(f"⚠️  [监测] 进程异常退出，返回码: {returncode}")
+                        del self.process_manager.active_processes[device_id]
+                    break
+                else:
+                    # 进程仍在运行，打印状态（每分钟打印一次，即每6次检查）
+                    if check_count % 6 == 0:
+                        print(f"✅ [监测] xctrace 进程 (PID: {pid}) 运行正常")
+        
+        # 启动监测线程
+        monitor_thread = threading.Thread(
+            target=monitor_process,
+            daemon=True,  # 设置为守护线程，主程序退出时自动结束
+            name=f"ProcessMonitor-{device_id}"
+        )
+        monitor_thread.start()
+        self.monitor_threads[device_id] = monitor_thread
+        
+        print(f"🔍 已启动进程监测线程（每 {interval} 秒检查一次）")
     
     def auto_analyze_trace(self, trace_path: Path, target_process: str = "auto", fast_mode: bool = True, 
                           ultra_fast_mode: bool = False, keep_temp: bool = False, force_cleanup: bool = False,
