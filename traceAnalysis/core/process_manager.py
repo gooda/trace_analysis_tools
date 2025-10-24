@@ -94,11 +94,11 @@ class ProcessManager:
     def start_trace_process(self, cmd: List[str], device_id: str, auto_analyze: bool = False, analyze_process: str = "auto", smart_mode: bool = False) -> Optional[subprocess.Popen]:
         """启动trace进程"""
         try:
-            # 启动xctrace进程，让输出直接显示在终端
+            # 启动xctrace进程，捕获并实时显示输出
             print(f"\n📋 执行命令: {' '.join(cmd)}\n")
             proc = subprocess.Popen(
                 cmd,
-                stdout=None,    # ✅ 捕获标准输出
+                stdout=subprocess.PIPE,    # ✅ 捕获标准输出
                 stderr=subprocess.STDOUT,  # ✅ 合并 stderr 到 stdout
                 encoding='utf-8',
                 errors='replace',
@@ -117,10 +117,10 @@ class ProcessManager:
             def read_output():
                 try:
                     for line in proc.stdout:
-                        if line.strip():
+                        if line:
                             print(line.rstrip())
                 except Exception as e:
-                    pass
+                    print(f"⚠️ 读取输出异常: {e}")
             
             import threading
             output_thread = threading.Thread(target=read_output, daemon=True)
