@@ -2,9 +2,9 @@
 *.trace
 *.trace/
 trace/
-temp/
 
 exports/
 results/
 
 __pycache__/
+temp/

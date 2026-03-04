@@ -4,6 +4,9 @@
 
 set -e
 
+# 获取脚本所在目录
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 # 默认参数
 TRACE_FILE=${1:-"tp_all.trace"}
 OUTPUT_JSON=${2:-"thread_cpu_analysis.json"}
@@ -51,7 +54,7 @@ echo "✅ 导出完成: time_profile_simple.xml"
 
 echo ""
 echo "📋 步骤 2: 分析线程 CPU 时间..."
-python3 analyze_thread_cpu_enhanced.py
+python3 "$SCRIPT_DIR/analyze_thread_cpu_enhanced.py" time_profile_simple.xml "$OUTPUT_JSON"
 
 if [ ! -f "$OUTPUT_JSON" ]; then
     echo "❌ 错误: 生成分析结果失败"

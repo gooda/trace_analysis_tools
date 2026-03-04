@@ -1,0 +1,558 @@
+{
+  "summary": {
+    "total_samples": 4582,
+    "total_time": 4.582,
+    "thread_count": 24
+  },
+  "thread_stats": {
+    "Main Thread 0x45a1f6 (NewsBoard)": {
+      "total_time": 1.4529999999999508,
+      "sample_count": 1453,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 104,
+        "_CFXNotificationRegistrarRemoveObservers": 34,
+        "_platform_memmove": 25,
+        "lzfse_decode_lmd": 25,
+        "newJSONString": 25,
+        "__CFFromUTF8": 17,
+        "stat": 16,
+        "__open": 15,
+        "_xzm_free": 14,
+        "_platform_memset": 13
+      }
+    },
+    "com.apple.uikit.eventfetch-thread 0x45a228 (NewsBoard)": {
+      "total_time": 0.002,
+      "sample_count": 2,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        3
+      ],
+      "top_functions": {
+        "_UIEventHIDShouldAllowHoverEventGeneration": 1,
+        "-[CAContext layer]": 1
+      }
+    },
+    "NewsBoard 0x476e25 (NewsBoard)": {
+      "total_time": 0.25500000000000017,
+      "sample_count": 255,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 10,
+        "stat": 9,
+        "newJSONString": 5,
+        "kevent_id": 4,
+        "guarded_pwrite_np": 4,
+        "bool objc::DenseMapBase<objc::DenseMap<DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>, DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>, objc::DenseMapValueInfo<objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>, objc::DenseMapInfo<DisguisedPtr<objc_object>>, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>>>::LookupBucketFor<DisguisedPtr<objc_object>>(DisguisedPtr<objc_object> const&, objc::detail::DenseMapPair<DisguisedPtr<objc_object>, objc::DenseMap<void const*, objc::ObjcAssociation, objc::DenseMapValueInfo<objc::ObjcAssociation>, objc::DenseMapInfo<void const*>, objc::detail::DenseMapPair<void const*, objc::ObjcAssociation>>> const*&) const": 3,
+        "lstat": 3,
+        "__open": 3,
+        "__guarded_open_np": 3,
+        "_platform_memmove": 3
+      }
+    },
+    "NewsBoard 0x476dd5 (NewsBoard)": {
+      "total_time": 0.20600000000000016,
+      "sample_count": 206,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 9,
+        "CF_IS_OBJC": 6,
+        "___CFBasicHashFindBucket_Linear": 5,
+        "__getattrlist": 4,
+        "_CFRelease": 4,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 4,
+        "__sysctl": 3,
+        "kevent_id": 2,
+        "mach_msg2_trap": 2,
+        "0x1016a1ae8": 2
+      }
+    },
+    "NewsBoard 0x476e27 (NewsBoard)": {
+      "total_time": 0.11400000000000009,
+      "sample_count": 114,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 8,
+        "__CFFromUTF8": 4,
+        "objc_autoreleaseReturnValue": 3,
+        "_xzm_xzone_malloc_tiny": 3,
+        "u_strFromUTF8WithSub": 3,
+        "necp_client_action": 2,
+        "0x1cb22cafc": 2,
+        "objc_retainAutoreleasedReturnValue": 2,
+        "-[__NSDictionaryM setObject:forKeyedSubscript:]": 2,
+        "newJSONString": 2
+      }
+    },
+    "NewsBoard 0x476f89 (NewsBoard)": {
+      "total_time": 0.2620000000000002,
+      "sample_count": 262,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 11,
+        "CF_IS_OBJC": 11,
+        "___CFBasicHashFindBucket_Linear": 10,
+        "__getattrlist": 6,
+        "_CFRelease": 6,
+        "stat": 5,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 5,
+        "kevent_id": 4,
+        "__CFStringHash": 3,
+        "__open": 2
+      }
+    },
+    "com.apple.NSURLConnectionLoader 0x45a242 (NewsBoard)": {
+      "total_time": 0.011000000000000003,
+      "sample_count": 11,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "top_functions": {
+        "CF_IS_OBJC": 1,
+        "_CFNonObjCRelease": 1,
+        "madvise": 1,
+        "mach_msg2_trap": 1,
+        "mach_msg": 1,
+        "-[__NSDictionaryM removeObjectForKey:]": 1
+      }
+    },
+    "NewsBoard 0x47701c (NewsBoard)": {
+      "total_time": 0.21500000000000016,
+      "sample_count": 215,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "CF_IS_OBJC": 15,
+        "___CFBasicHashFindBucket_Linear": 13,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 10,
+        "objc_msgSend": 8,
+        "write": 4,
+        "__CFBasicHashRehash": 4,
+        "_xzm_xzone_malloc_tiny": 3,
+        "__getattrlist": 3,
+        "-[__NSDictionaryM __setObject:forKey:]": 3,
+        "__CFStringHash": 3
+      }
+    },
+    "NewsBoard 0x47702a (NewsBoard)": {
+      "total_time": 0.08500000000000006,
+      "sample_count": 85,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 8,
+        "stat": 3,
+        "fsync": 3,
+        "__open": 2,
+        "guarded_pwrite_np": 2,
+        "__unlink": 2,
+        "__guarded_open_dprotected_np": 2,
+        "__guarded_open_np": 2,
+        "_xzm_xzone_malloc_tiny": 1,
+        "0x1016a1ae8": 1
+      }
+    },
+    "NewsBoard 0x477031 (NewsBoard)": {
+      "total_time": 0.12700000000000009,
+      "sample_count": 127,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "stat": 11,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 4,
+        "0x254a47648": 3,
+        "kevent_id": 3,
+        "fsync": 3,
+        "lstat": 2,
+        "guarded_pwrite_np": 2,
+        "mach_msg2_trap": 2,
+        "__bzero": 2,
+        "CFGetAllocator": 1
+      }
+    },
+    "NewsBoard 0x477032 (NewsBoard)": {
+      "total_time": 0.08800000000000006,
+      "sample_count": 88,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "stat": 4,
+        "lstat": 2,
+        "_xzm_free": 2,
+        "__open": 2,
+        "_platform_memset": 2,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 2,
+        "kevent_id": 2,
+        "icu::Calendar::setTimeInMillis(double, UErrorCode&)": 1,
+        "__bzero": 1,
+        "0x10163a038": 1
+      }
+    },
+    "NewsBoard 0x477036 (NewsBoard)": {
+      "total_time": 0.09100000000000007,
+      "sample_count": 91,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "guarded_pwrite_np": 4,
+        "stat": 4,
+        "__fcntl": 3,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 3,
+        "ucase_toFullFolding": 3,
+        "objc_msgSend": 3,
+        "lstat": 2,
+        "object_getMethodImplementation": 1,
+        "statfs": 1,
+        "__getattrlist": 1
+      }
+    },
+    "NewsBoard 0x477038 (NewsBoard)": {
+      "total_time": 0.21500000000000016,
+      "sample_count": 215,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 22,
+        "newJSONString": 8,
+        "_platform_memmove": 7,
+        "__open": 5,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 4,
+        "__CFFromUTF8": 3,
+        "RLMAccessorContext::RLMAccessorContext(RLMObjectBase*, realm::Property const*)": 3,
+        "_xzm_xzone_malloc_tiny": 3,
+        "objc_retain": 3,
+        "DYLD-STUB$$objc_release": 3
+      }
+    },
+    "NewsBoard 0x477034 (NewsBoard)": {
+      "total_time": 0.11300000000000009,
+      "sample_count": 113,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "stat": 3,
+        "statfs": 3,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 3,
+        "0x254a47648": 2,
+        "0x1016d9818": 1,
+        "__open_nocancel": 1,
+        "0x22be98461": 1,
+        "__guarded_open_dprotected_np": 1,
+        "readlink": 1,
+        "objc_msgSend": 1
+      }
+    },
+    "NewsBoard 0x477035 (NewsBoard)": {
+      "total_time": 0.1440000000000001,
+      "sample_count": 144,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 10,
+        "_platform_memmove": 4,
+        "stat": 3,
+        "__CFStringHash": 3,
+        "_xzm_free": 3,
+        "__open": 2,
+        "__CFStringCreateImmutableFunnel3": 2,
+        "_xzm_xzone_malloc": 2,
+        "bool ComputeIndex12or13<((anonymous namespace)::SubtableFormat12or13)0, unsigned short>((anonymous namespace)::ExtGroup const*, (anonymous namespace)::ExtGroup const*, unsigned int, unsigned short*)": 2,
+        "DYLD-STUB$$objc_release": 2
+      }
+    },
+    "NewsBoard 0x477033 (NewsBoard)": {
+      "total_time": 0.3080000000000002,
+      "sample_count": 308,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "stat": 13,
+        "objc_msgSend": 10,
+        "guarded_pwrite_np": 10,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 5,
+        "__getattrlist": 5,
+        "___CFBasicHashFindBucket_Linear": 5,
+        "write": 5,
+        "newJSONString": 4,
+        "mach_msg2_trap": 3,
+        "_platform_memset": 3
+      }
+    },
+    "NewsBoard 0x477039 (NewsBoard)": {
+      "total_time": 0.1570000000000001,
+      "sample_count": 157,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 8,
+        "CF_IS_OBJC": 6,
+        "stat": 4,
+        "objc_msgSend": 4,
+        "kevent_id": 4,
+        "_platform_memmove": 4,
+        "__getattrlist": 3,
+        "guarded_pwrite_np": 3,
+        "0x1016a1ae8": 2,
+        "0x1cb20a78c": 2
+      }
+    },
+    "Realm notification listener 0x477051 (NewsBoard)": {
+      "total_time": 0.001,
+      "sample_count": 1,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        3
+      ],
+      "top_functions": {
+        "__proc_info": 1
+      }
+    },
+    "NewsBoard 0x477054 (NewsBoard)": {
+      "total_time": 0.037000000000000026,
+      "sample_count": 37,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 3,
+        "0x1cb219bac": 1,
+        "objc_object::changeIsa(objc_class*)": 1,
+        "customRR_retain": 1,
+        "__CFToUTF8": 1,
+        "fstatat": 1,
+        "_free": 1,
+        "inflate": 1,
+        "CFRelease": 1,
+        "0x1cb29f7e8": 1
+      }
+    },
+    "NewsBoard 0x45a2ec (NewsBoard)": {
+      "total_time": 0.04000000000000003,
+      "sample_count": 40,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "__getattrlist": 2,
+        "lstat": 1,
+        "0x10139ee28": 1,
+        "xzm_malloc_zone_try_free_default": 1,
+        "_objc_rootAutorelease": 1
+      }
+    },
+    "NewsBoard 0x47703a (NewsBoard)": {
+      "total_time": 0.32800000000000024,
+      "sample_count": 328,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 12,
+        "stat": 9,
+        "CF_IS_OBJC": 7,
+        "newJSONString": 6,
+        "guarded_pwrite_np": 4,
+        "icu::RegexMatcher::MatchAt(long long, signed char, UErrorCode&)": 4,
+        "_platform_memmove": 4,
+        "objc_release": 4,
+        "__CFStringHash": 3,
+        "___CFBasicHashFindBucket_Linear": 3
+      }
+    },
+    "NewsBoard 0x477037 (NewsBoard)": {
+      "total_time": 0.1470000000000001,
+      "sample_count": 147,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 10,
+        "guarded_pwrite_np": 4,
+        "CFStringHashISOLatin1CString": 3,
+        "_platform_memset": 2,
+        "__open": 2,
+        "-[NSObject isKindOfClass:]": 2,
+        "newJSONString": 2,
+        "newJSONValue": 2,
+        "__NSDICTIONARY_IS_CALLING_OUT_TO_A_BLOCK__": 2,
+        "-[__NSDictionaryM enumerateKeysAndObjectsWithOptions:usingBlock:]": 2
+      }
+    },
+    "Realm notification listener 0x477076 (NewsBoard)": {
+      "total_time": 0.001,
+      "sample_count": 1,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        1
+      ],
+      "top_functions": {
+        "kevent": 1
+      }
+    },
+    "NewsBoard 0x477053 (NewsBoard)": {
+      "total_time": 0.18200000000000013,
+      "sample_count": 182,
+      "process_name": "NewsBoard",
+      "cores_used": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "top_functions": {
+        "objc_msgSend": 10,
+        "CF_IS_OBJC": 7,
+        "_CFRetain": 4,
+        "__CFStringHash": 3,
+        "_appendObject": 3,
+        "_platform_memmove": 3,
+        "objc_release": 3,
+        "__getattrlist": 2,
+        "_platform_memset": 2,
+        "_xzm_xzone_malloc": 2
+      }
+    }
+  }
+}

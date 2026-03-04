@@ -399,8 +399,7 @@ class TraceController:
                 self.auto_analyze_trace(trace_path, analyze_process, smart_mode=smart_mode)
             else:
                 # 提供分析建议
-                print(f"💡 提示: 可以使用以下命令分析trace文件:")
-                print(f"   python xctrace_controller_v2.py analyze --trace \"{output_path}\" --process auto")
+                print(f"💡 提示: 可以使用 ./analyze_trace \"{output_path}\" 分析trace文件")
         else:
             print(f"⚠️ Trace文件可能不完整: {output_path}")
             if proc.returncode != 0:

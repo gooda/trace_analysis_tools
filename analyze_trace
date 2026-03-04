@@ -1,0 +1,4 @@
+#!/bin/bash
+# Trace 分析入口脚本 - 调用 scripts/analyze/analyze_trace_smart.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$SCRIPT_DIR/scripts/analyze/analyze_trace_smart.sh" "$@"

@@ -4,17 +4,14 @@
 
 ```
 trace_analysis_tools/
-├── README.md                           # 本说明文档
-├── README_使用说明.md                  # 详细使用说明（中文）
-├── analyze_trace_smart.sh             # 🧠 智能分析脚本（推荐）
-├── analyze_trace_safe.sh              # 🛡️ 安全分析脚本
-├── analyze_trace_enhanced.sh          # 🚀 增强分析脚本
-├── analyze_trace.sh                   # 📋 基础分析脚本
-├── analyze_thread_cpu_enhanced.py     # 🔍 核心分析器
-├── analyze_output_trace.py            # 🎯 多功能分析器
-├── xctrace_controller_v2.py           # 📱 iOS设备控制器
-├── traceAnalysis/                     # 🏗️ 模块化分析框架
-└── query_results.py                   # 🔎 结果查询工具
+├── README.md                    # 本说明文档
+├── analyze_trace                # 📋 Trace 分析入口（推荐）
+├── query_trace                  # 🔎 结果查询入口
+├── traceAnalysis/               # 🏗️ 核心分析框架
+├── scripts/                     # 核心脚本
+│   ├── analyze/                 # Trace 分析（analyze_trace_smart.sh 等）
+│   └── tools/                   # 结果查询（query_results.py）
+└── temp/                        # 临时/辅助脚本（符号化、UUID、火焰图等）
 ```
 
 ## 🚀 快速开始
@@ -30,27 +27,27 @@ trace_analysis_tools/
 ./query_trace thread_cpu_analysis.json --top 10
 ```
 
-### 直接使用工具
+### 直接使用脚本
 
 ```bash
-# 进入工具目录
+# 进入项目目录
 cd trace_analysis_tools
 
-# 智能分析
-./analyze_trace_smart.sh tp_all.trace
+# 智能分析（使用 scripts 下的脚本）
+./scripts/analyze/analyze_trace_smart.sh tp_all.trace
 
 # 查询结果
-python3 query_results.py thread_cpu_analysis.json --summary
+python3 scripts/tools/query_results.py thread_cpu_analysis.json --summary
 ```
 
 ## 🎯 脚本选择指南
 
-| 脚本                        | 适用场景                | 特点                 |
-| --------------------------- | ----------------------- | -------------------- |
-| `analyze_trace_smart.sh`    | **🎯 通用场景（推荐）** | 自动选择最佳策略     |
-| `analyze_trace_safe.sh`     | **🛡️ 大文件或复杂文件** | 稳定性高，处理能力强 |
-| `analyze_trace_enhanced.sh` | **🚀 中小型文件**       | 速度快，功能完整     |
-| `analyze_trace.sh`          | **📋 基础需求**         | 简单直接             |
+| 脚本                                   | 适用场景                | 特点                 |
+| -------------------------------------- | ----------------------- | -------------------- |
+| `scripts/analyze/analyze_trace_smart.sh`    | **🎯 通用场景（推荐）** | 自动选择最佳策略     |
+| `scripts/analyze/analyze_trace_safe.sh`     | **🛡️ 大文件或复杂文件** | 稳定性高，处理能力强 |
+| `scripts/analyze/analyze_trace_enhanced.sh` | **🚀 中小型文件**       | 速度快，功能完整     |
+| `scripts/analyze/analyze_trace.sh`          | **📋 基础需求**         | 简单直接             |
 
 ## 🔧 核心功能
 
@@ -122,7 +119,7 @@ cat thread_cpu_analysis.json | jq '.thread_stats | keys'
 
 1. **段错误 (Segmentation fault)**
 
-   - 使用 `analyze_trace_safe.sh`
+   - 使用 `scripts/analyze/analyze_trace_safe.sh`
    - 检查系统内存
    - 尝试重启 Xcode
 
@@ -133,14 +130,14 @@ cat thread_cpu_analysis.json | jq '.thread_stats | keys'
    - 尝试分段导出
 
 3. **权限问题**
-   - 给脚本添加执行权限：`chmod +x *.sh`
+   - 给脚本添加执行权限：`chmod +x analyze_trace query_trace scripts/**/*.sh`
    - 检查文件所有者
 
 ### 调试模式
 
 ```bash
 # 启用详细日志
-./analyze_trace_safe.sh tp_all.trace 2>&1 | tee analysis.log
+./scripts/analyze/analyze_trace_safe.sh tp_all.trace 2>&1 | tee analysis.log
 
 # 检查中间文件
 ls -la time_profile_*.xml
@@ -148,7 +145,8 @@ ls -la time_profile_*.xml
 
 ## 📚 相关文档
 
-- [README\_使用说明.md](README_使用说明.md) - 详细使用说明（中文）
+- [temp/docs/README_使用说明.md](temp/docs/README_使用说明.md) - 详细使用说明（中文）
+- [temp/docs/](temp/docs/) - 符号化、UUID、火焰图等专题文档
 - [Apple Instruments 文档](https://developer.apple.com/documentation/xcode/instruments)
 - [xcrun xctrace 命令参考](https://developer.apple.com/documentation/xcode/command-line-tools)
 

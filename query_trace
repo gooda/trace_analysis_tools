@@ -1,0 +1,4 @@
+#!/bin/bash
+# 结果查询入口脚本 - 调用 scripts/tools/query_results.py
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec python3 "$SCRIPT_DIR/scripts/tools/query_results.py" "$@"

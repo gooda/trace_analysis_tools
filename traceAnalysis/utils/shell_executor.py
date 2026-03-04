@@ -32,8 +32,9 @@ class ShellExecutor:
         Returns:
             (success, stdout, stderr) 元组
         """
-        # 获取脚本路径
-        script_dir = Path(__file__).parent.parent.parent
+        # 获取脚本路径 (scripts/analyze/)
+        project_root = Path(__file__).parent.parent.parent
+        script_dir = project_root / "scripts" / "analyze"
         smart_script = script_dir / "analyze_trace_smart.sh"
         
         if not smart_script.exists():
@@ -57,7 +58,7 @@ class ShellExecutor:
                 errors='replace',  # 用 � 替换无法解码的字符，而不是抛出异常
                 bufsize=1,
                 universal_newlines=True,
-                cwd=str(script_dir)
+                cwd=str(project_root)
             )
             
             # 存储进程引用
@@ -192,7 +193,8 @@ class ShellExecutor:
         Returns:
             (available, message) 元组
         """
-        script_dir = Path(__file__).parent.parent.parent
+        project_root = Path(__file__).parent.parent.parent
+        script_dir = project_root / "scripts" / "analyze"
         smart_script = script_dir / "analyze_trace_smart.sh"
         
         if not smart_script.exists():

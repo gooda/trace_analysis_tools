@@ -131,7 +131,7 @@ fi
 
 echo ""
 echo "🔍 快速查询命令:"
-echo "   python3 query_results.py $OUTPUT_JSON --summary  # 显示摘要"
-echo "   python3 query_results.py $OUTPUT_JSON --top 10   # 显示前10个线程"
-echo "   python3 query_results.py $OUTPUT_JSON --process  # 显示进程摘要"
-echo "   python3 query_results.py $OUTPUT_JSON --search \"关键词\"  # 搜索线程"
+echo "   ./query_trace $OUTPUT_JSON --summary  # 显示摘要"
+echo "   ./query_trace $OUTPUT_JSON --top 10   # 显示前10个线程"
+echo "   ./query_trace $OUTPUT_JSON --process  # 显示进程摘要"
+echo "   ./query_trace $OUTPUT_JSON --search \"关键词\"  # 搜索线程"
